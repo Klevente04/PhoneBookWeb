@@ -31,3 +31,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Other ###
+node_modules/
+vue-project/node_modules/
+vue-project/dist/
+.env

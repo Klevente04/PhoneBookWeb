@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Home Page",
+    "phonebook": {
+      "title": "Phone Book",
+      "desc": "Manage contacts and export as vCard"
+    },
+    "ocr": {
+      "title": "PDF Anonymizer",
+      "desc": "Coming soon"
+    },
+    "evolution": {
+      "title": "AI Car Evolution",
+      "desc": "Coming soon"
+    }
+  },
+  "phonebook": {
+    "title": "Contact List",
+    "searchPlaceholder": "Search by contact name...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "add": "Add",
+    "loadingError": "Error retrieving data: {0}",
+    "loading": "Loading data...",
+    "listEmpty": "The list is empty.",
+    "download": ".VCF Download",
+    "name": "Name",
+    "phoneNumber": "Phone number ( 36 1 123 4567)",
+    "street": "City"
+  }
+}

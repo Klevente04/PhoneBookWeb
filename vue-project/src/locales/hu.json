@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Kezdőlap",
+    "phonebook": {
+      "title": "Telefonkönyv",
+      "desc": "Ügyfelek kezelése és vCard export"
+    },
+    "ocr": {
+      "title": "PDF Anonimizáló",
+      "desc": "Hamarosan érkezik"
+    },
+    "evolution": {
+      "title": "AI Autó Evolúció",
+      "desc": "Hamarosan érkezik"
+    }
+  },
+  "phonebook": {
+    "title": "Ügyfél lista",
+    "searchPlaceholder": "Keresés ügyfél neve alapján...",
+    "edit": "Módosítás",
+    "delete": "Törlés",
+    "cancel": "Mégse",
+    "add": "Hozzáadás",
+    "loadingError": "Hiba történt az adatok lekérésekor: {0}",
+    "loading": "Adatok betöltése folyamatban...",
+    "listEmpty": "A lista üres.",
+    "name": "Név",
+    "phoneNumber": "Telefonszám (+36 1 123 4567)",
+    "street": "Város",
+    "download": ".VCF Letöltése"
+  }
+}

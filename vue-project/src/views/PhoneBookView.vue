@@ -1,3 +1,49 @@
+<template>
+  <div class="container">
+    <h2>{{ $t('phonebook.title') }}</h2>
+    
+    <div class="header-container">  
+      <input class="base-input search-input" :placeholder="$t('phonebook.searchPlaceholder')" v-model="searchQuery" />
+      <button @click="openFormAdd()" class="btn btn-add">+</button>
+    </div>
+
+    <div v-if="!isFormVisible" >
+      <p v-if="isLoading" class="status-text">{{ $t('phonebook.loading') }}</p>
+      <p v-else-if="error" class="status-text">{{ $t('phonebook.loadingError', [error]) }}</p>
+      <p v-else-if="filteredContacts.length === 0" class="status-text">{{ $t('phonebook.listEmpty') }}</p>
+
+      <ul v-else>
+        <li v-for="contact in filteredContacts" :key="contact.id" class="card contact-card">
+          <div>
+            <strong>{{ contact.name }}</strong> <br>
+            {{ contact.phoneNumber }} | {{ contact.city }}
+          </div>
+
+          <div class="contact-actions">
+            <button class="btn btn-edit" @click="openFormEdit(contact)">{{ $t('phonebook.edit') }}</button>
+            <button class="btn btn-delete" @click="deleteContact(contact.id)">{{ $t('phonebook.delete') }}</button>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div v-else class="form-container">
+      <h3>{{ isEditing ? $t('phonebook.edit') : $t('phonebook.add') }}</h3>
+      
+      <input v-model="newContact.name" :placeholder="$t('phonebook.name')" class="base-input form-input" />
+      <input v-model="newContact.phoneNumber" :placeholder="$t('phonebook.phoneNumber')" class="base-input form-input" />
+      <input v-model="newContact.city" :placeholder="$t('phonebook.street')" class="base-input form-input" />
+      
+      <div class="form-actions">
+        <button v-if="isEditing" @click="exportToVCF()" class="btn btn-export">{{ $t('phonebook.download') }}</button>
+        <button @click="submitForm()" class="btn btn-add">{{ isEditing ? $t('phonebook.edit') : $t('phonebook.add') }}</button>
+        <button @click="cancelForm()" class="btn btn-delete">{{ $t('phonebook.cancel') }}</button>
+      </div>
+    </div>
+    
+  </div>
+</template>
+
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
 import contactService from '../services/contactService'
@@ -192,52 +238,6 @@ async function submitForm() {
 }
 </script>
 
-<template>
-  <div class="container">
-    <h2>Ügyfél lista</h2>
-    
-    <div class="header-container">  
-      <input class="base-input search-input" placeholder="Keresés ügyfél neve alapján..." v-model="searchQuery" />
-      <button @click="openFormAdd()" class="btn btn-add">+</button>
-    </div>
-
-    <div v-if="!isFormVisible" >
-      <p v-if="isLoading" class="status-text">Adatok betöltése folyamatban...</p>
-      <p v-else-if="error" class="status-text">Hiba történt az adatok lekérésekor: {{ error }}</p>
-      <p v-else-if="filteredContacts.length === 0" class="status-text">A lista üres.</p>
-
-      <ul v-else>
-        <li v-for="contact in filteredContacts" :key="contact.id" class="card contact-card">
-          <div>
-            <strong>{{ contact.name }}</strong> <br>
-            {{ contact.phoneNumber }} | {{ contact.city }}
-          </div>
-
-          <div class="contact-actions">
-            <button class="btn btn-edit" @click="openFormEdit(contact)">Módosítás</button>
-            <button class="btn btn-delete" @click="deleteContact(contact.id)">Törlés</button>
-          </div>
-        </li>
-      </ul>
-    </div>
-
-    <div v-else class="form-container">
-      <h3>{{ isEditing ? 'Ügyfél módosítása' : 'Ügyfél rögzítése' }}</h3>
-      
-      <input v-model="newContact.name" placeholder="Név" class="base-input form-input" />
-      <input v-model="newContact.phoneNumber" placeholder="Telefonszám (+36 1 123 4567)" class="base-input form-input" />
-      <input v-model="newContact.city" placeholder="Város" class="base-input form-input" />
-      
-      <div class="form-actions">
-        <button v-if="isEditing" @click="exportToVCF()" class="btn btn-export">.VCF Letöltése</button>
-        <button @click="submitForm()" class="btn btn-add">{{ isEditing ? 'Módosítás' : 'Hozzáadás' }}</button>
-        <button @click="cancelForm()" class="btn btn-delete">Mégse</button>
-      </div>
-    </div>
-    
-  </div>
-</template>
-
 <style scoped>
 .header-container {
   display: flex;
@@ -267,3 +267,4 @@ ul {
   visibility: visible;
 }
 </style>
+

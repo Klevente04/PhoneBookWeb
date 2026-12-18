@@ -1,26 +1,38 @@
-<script setup>
-const modules = [
-  { title: 'Telefonkönyv', desc: 'Ügyfelek kezelése és vCard export', path: '/phonebook' },
-  { title: 'PDF Anonimizáló', desc: 'Coming Soon', path: '/' },
-  { title: 'AI Autó Evolúció', desc: 'Coming Soon', path: '/' }
-]
-</script>
-
 <template>
   <div class="container">
-    <h2>Home Page</h2>
+    <h2>{{ $t('home.title') }}</h2>
     <div class="card-grid">
       <RouterLink
-        v-for="mod in modules"
-        :key="mod.path"
-        :to="mod.path"
+        key="/phonebook"
+        to="/phonebook"
         class="card module-card"
       >
         <div>
-          <h3>{{ mod.title }}</h3>
-          <p class="module-desc">{{ mod.desc }}</p>
+          <h3>{{ $t('home.phonebook.title') }}</h3>
+          <p class="module-desc">{{ $t('home.phonebook.desc') }}</p>
         </div>
       </RouterLink>
+      <RouterLink
+        key="/phonebook"
+        to="/phonebook"
+        class="card module-card"
+      >
+        <div>
+          <h3>{{ $t('home.ocr.title') }}</h3>
+          <p class="module-desc">{{ $t('home.ocr.desc') }}</p>
+        </div>
+      </RouterLink>
+      <RouterLink
+        key="/phonebook"
+        to="/phonebook"
+        class="card module-card"
+      >
+        <div>
+          <h3>{{ $t('home.evolution.title') }}</h3>
+          <p class="module-desc">{{ $t('home.evolution.desc') }}</p>
+        </div>
+      </RouterLink>
+      
     </div>
   </div>
 </template>

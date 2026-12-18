@@ -1,7 +1,14 @@
 <script setup>
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 
 const route = useRoute()
+const { locale } = useI18n()
+
+function toggleLanguage() {
+  locale.value = locale.value === 'hu' ? 'en' : 'hu'
+  localStorage.setItem('lang', locale.value)
+}
 </script>
 
 <template>
@@ -9,11 +16,13 @@ const route = useRoute()
     v-if="route.path !== '/'"
     to="/"
     class="home-btn"
-    title="Vissza a főoldalra"
-    aria-label="Vissza a főoldalra"
   >
     <i class="pi pi-home"></i>
   </RouterLink>
+
+  <button @click="toggleLanguage" class="lang-btn">
+    {{ locale.toUpperCase() }}
+  </button>
 
   <main>
     <RouterView />

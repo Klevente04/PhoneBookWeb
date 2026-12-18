@@ -27,6 +27,17 @@
     "name": "Név",
     "phoneNumber": "Telefonszám (+36 1 123 4567)",
     "street": "Város",
-    "download": ".VCF Letöltése"
+    "download": ".VCF Letöltése",
+    "confirmDelete": "Biztosan törölni szeretné az ügyfelet?",
+    "confirmEdit": "Biztosan módosítani szeretné az ügyfelet?",
+    "error": {
+      "edit": "Hiba történt az ügyfél módosításakor!",
+      "download": "Hiba történt a letöltés során!",
+      "add": "Hiba történt az ügyfél hozzáadásakor!",
+      "delete": "Hiba történt az ügyfél törlésekor!",
+      "name": "Hibás név! A mező nem lehet üres, és maximum 60 karakter hosszú lehet. Csak betűket és szóközt tartalmazhat.",
+      "city": "Hibás város! A mező nem lehet üres, és maximum 40 karakter hosszú lehet. Csak betűket és szóközt tartalmazhat.",
+      "phoneNumber": "A telefonszám formátuma hibás! Helyes formátum: +36 20 123 4567"
+    }
   }
 }

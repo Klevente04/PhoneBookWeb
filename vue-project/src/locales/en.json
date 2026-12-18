@@ -26,7 +26,18 @@
     "listEmpty": "The list is empty.",
     "download": ".VCF Download",
     "name": "Name",
-    "phoneNumber": "Phone number ( 36 1 123 4567)",
-    "street": "City"
+    "phoneNumber": "Phone number ( +36 1 123 4567)",
+    "street": "City",
+    "confirmDelete": "Are you sure you want to delete the customer?",
+    "confirmEdit": "Are you sure you want to change the customer?",
+    "error": {
+      "add": "There was an error adding the customer!",
+      "city": "Wrong city! \nThe field cannot be empty and has a maximum length of 40 characters. \nIt can only contain letters and spaces.",
+      "delete": "An error occurred while deleting the client!",
+      "download": "An error occurred while downloading!",
+      "edit": "An error occurred while modifying the client!",
+      "name": "Wrong name! \nThe field cannot be empty and has a maximum length of 60 characters. \nIt can only contain letters and spaces.",
+      "phoneNumber": "The format of the phone number is incorrect! \nCorrect format: +36 20 123 4567"
+    }
   }
 }

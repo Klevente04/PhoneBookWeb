@@ -46,7 +46,10 @@
 
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import contactService from '../services/contactService'
+
+const { t } = useI18n()
 
 const contacts = ref([])
 
@@ -108,13 +111,13 @@ async function saveNewContact() {
     newContact.value = { name: '', phoneNumber: '', city: '' }
   } catch (err) {
     console.error('Hiba történt az ügyfél hozzáadásakor:', err)
-    alert('Hiba történt az ügyfél hozzáadásakor!')
+    alert(t('phonebook.error.add'))
   }
 }
 
 // Törlés
 async function deleteContact(contactId) {
-  if (!confirm('Biztosan törölni szeretné az ügyfelet?')) {
+  if (!confirm(t('phonebook.confirmDelete'))) {
     return 
   }
 
@@ -123,13 +126,13 @@ async function deleteContact(contactId) {
     contacts.value = contacts.value.filter(contact => contact.id !== contactId)
   } catch (err) {
     console.error('Hiba történt az ügyfél törlésekor:', err)
-    alert('Hiba történt az ügyfél törlésekor!')
+    alert(t('phonebook.error.delete'))
   }
 }
 
 // Módosítás
 async function updateContact(contactId, updatedData) {
-  if (!confirm('Biztosan módosítani szeretné az ügyfelet?')) {
+  if (!confirm(t('phonebook.confirmEdit'))) {
     return false
   }
 
@@ -142,7 +145,7 @@ async function updateContact(contactId, updatedData) {
     return true
   } catch (err) {
     console.error('Hiba történt az ügyfél módosításakor:', err)
-    alert('Hiba történt az ügyfél módosításakor!')
+    alert(t('phonebook.error.edit'))
   }
 }
 
@@ -169,7 +172,7 @@ async function exportToVCF() {
 
   } catch (err) {
     console.error('Hiba történt az exportálás során:', err);
-    alert('Hiba történt a letöltés során!');
+    alert(t('phonebook.error.download'));
   }
 }
 
@@ -205,19 +208,19 @@ async function submitForm() {
   
   // Név ellenőrzése
   if (newContact.value.name === '' || newContact.value.name.length > 60 || !textRegex.test(newContact.value.name)) {
-    alert('Hibás név! A mező nem lehet üres, és maximum 60 karakter hosszú lehet. Csak betűket és szóközt tartalmazhat.');
+    alert(t('phonebook.error.name'));
     return;
   }
 
   // Város ellenőrzése
   if (newContact.value.city === '' || newContact.value.city.length > 40 || !textRegex.test(newContact.value.city)) {
-    alert('Hibás város! A mező nem lehet üres, és maximum 40 karakter hosszú lehet. Csak betűket és szóközt tartalmazhat.');
+    alert(t('phonebook.error.city'));
     return;
   }
 
   // Telefonszám ellenőrzése
   if (!phoneRegex.test(newContact.value.phoneNumber)) {
-    alert('A telefonszám formátuma hibás! Helyes formátum: +36 20 123 4567');
+    alert(t('phonebook.error.phoneNumber'));
     return;
   }
 

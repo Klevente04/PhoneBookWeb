@@ -1,4 +1,4 @@
-package com.example.phonebook;
+package com.example.sandbox;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;

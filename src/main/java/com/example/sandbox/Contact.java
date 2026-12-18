@@ -1,4 +1,4 @@
-package com.example.phonebook;
+package com.example.sandbox;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
